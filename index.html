@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MindCare | Saúde Mental</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#050816;
+overflow-x:hidden;
+color:white;
+}
+
+/* LOADING */
+
+.loader{
+position:fixed;
+width:100%;
+height:100vh;
+background:#050816;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+animation:sumir 3s forwards;
+}
+
+.loader h1{
+font-size:3rem;
+background:linear-gradient(90deg,#7ed6c2,#5dade2,#c39bd3);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.08);}
+100%{transform:scale(1);}
+}
+
+@keyframes sumir{
+0%,85%{opacity:1;}
+100%{
+opacity:0;
+visibility:hidden;
+}
+}
+
+/* FUNDO */
+
+.bg{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-10;
+background:linear-gradient(180deg,#050816,#0f1d36,#091220);
+overflow:hidden;
+}
+
+.circle{
+position:absolute;
+border-radius:50%;
+background:rgba(255,255,255,0.05);
+animation:float 12s infinite linear;
+backdrop-filter:blur(10px);
+}
+
+.circle:nth-child(1){
+width:300px;
+height:300px;
+left:-100px;
+top:20%;
+}
+
+.circle:nth-child(2){
+width:220px;
+height:220px;
+right:-60px;
+top:60%;
+animation-duration:18s;
+}
+
+.circle:nth-child(3){
+width:150px;
+height:150px;
+left:60%;
+top:-50px;
+animation-duration:14s;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0) rotate(0deg);
+}
+50%{
+transform:translateY(-40px) rotate(180deg);
+}
+100%{
+transform:translateY(0) rotate(360deg);
+}
+}
+
+/* HEADER */
+
+header{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+position:relative;
+}
+
+.hero{
+animation:fade 2s ease;
+max-width:1000px;
+}
+
+.hero h1{
+font-size:6rem;
+font-weight:800;
+line-height:1.1;
+background:linear-gradient(90deg,#7ed6c2,#5dade2,#c39bd3);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+margin-top:25px;
+font-size:1.3rem;
+line-height:1.9;
+color:#d6e6ff;
+}
+
+.buttons{
+margin-top:40px;
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:18px 40px;
+border-radius:40px;
+text-decoration:none;
+font-weight:700;
+transition:0.4s;
+}
+
+.primary{
+background:linear-gradient(90deg,#5dade2,#7ed6c2);
+color:white;
+box-shadow:0 0 25px rgba(93,173,226,0.5);
+}
+
+.secondary{
+border:2px solid #7ed6c2;
+color:#7ed6c2;
+}
+
+.btn:hover{
+transform:translateY(-5px) scale(1.05);
+}
+
+/* MENU */
+
+nav{
+position:sticky;
+top:0;
+z-index:999;
+background:rgba(5,8,22,0.8);
+backdrop-filter:blur(12px);
+padding:18px;
+border-bottom:1px solid rgba(255,255,255,0.08);
+text-align:center;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:0 18px;
+font-weight:500;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#7ed6c2;
+}
+
+/* SEÇÕES */
+
+section{
+padding:120px 10%;
+}
+
+.title{
+text-align:center;
+margin-bottom:70px;
+}
+
+.title h2{
+font-size:3rem;
+margin-bottom:15px;
+}
+
+.title p{
+color:#c8d8f1;
+font-size:1.1rem;
+}
+
+/* GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+/* CARDS */
+
+.card{
+background:rgba(255,255,255,0.05);
+padding:35px;
+border-radius:25px;
+border:1px solid rgba(255,255,255,0.08);
+backdrop-filter:blur(10px);
+transition:0.5s;
+box-shadow:0 0 20px rgba(0,0,0,0.2);
+}
+
+.card:hover{
+transform:translateY(-12px);
+box-shadow:0 0 35px rgba(126,214,194,0.3);
+}
+
+.card h3{
+margin-bottom:15px;
+color:#7ed6c2;
+font-size:1.5rem;
+}
+
+.card p{
+line-height:1.8;
+color:#d7e8ff;
+}
+
+/* ESTATÍSTICAS */
+
+.stats{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:25px;
+margin-top:40px;
+}
+
+.stat{
+width:250px;
+padding:35px;
+border-radius:25px;
+background:linear-gradient(135deg,#5dade2,#7ed6c2);
+text-align:center;
+transition:0.4s;
+}
+
+.stat:hover{
+transform:scale(1.06);
+}
+
+.stat h1{
+font-size:3rem;
+}
+
+/* TIMELINE */
+
+.timeline{
+margin-top:60px;
+position:relative;
+}
+
+.timeline::before{
+content:"";
+position:absolute;
+width:4px;
+height:100%;
+background:#5dade2;
+left:50%;
+transform:translateX(-50%);
+}
+
+.timeline-item{
+width:50%;
+padding:30px;
+position:relative;
+}
+
+.timeline-item:nth-child(odd){
+left:0;
+text-align:right;
+}
+
+.timeline-item:nth-child(even){
+left:50%;
+}
+
+.timeline-box{
+background:rgba(255,255,255,0.05);
+padding:25px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+}
+
+.timeline-box h3{
+color:#7ed6c2;
+margin-bottom:10px;
+}
+
+/* FRASE */
+
+.quote{
+margin-top:80px;
+text-align:center;
+font-size:2rem;
+font-style:italic;
+color:#d7e8ff;
+}
+
+/* FOOTER */
+
+footer{
+background:#03050f;
+padding:45px;
+text-align:center;
+border-top:1px solid rgba(255,255,255,0.08);
+}
+
+footer p{
+color:#bdd2ec;
+}
+
+/* ANIMAÇÕES */
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+.hero h1{
+font-size:3.5rem;
+}
+
+.timeline::before{
+left:10px;
+}
+
+.timeline-item{
+width:100%;
+left:0 !important;
+padding-left:45px;
+padding-right:10px;
+text-align:left !important;
+}
+
+nav a{
+display:block;
+margin:10px 0;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="loader">
+<h1>MindCare</h1>
+</div>
+
+<div class="bg">
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+</div>
+
+<header>
+
+<div class="hero">
+
+<h1>Saúde Mental na Era Digital</h1>
+
+<p>
+Vivemos conectados o tempo inteiro. Redes sociais, pressão estética,
+ansiedade, comparação e vícios digitais fazem parte da rotina de milhões
+de pessoas. Este projeto busca conscientizar sobre os impactos da tecnologia
+na saúde mental e mostrar a importância do equilíbrio emocional.
+</p>
+
+<div class="buttons">
+
+<a href="#sobre" class="btn primary">Explorar Projeto</a>
+
+<a href="#ajuda" class="btn secondary">Buscar Ajuda</a>
+
+</div>
+
+</div>
+
+</header>
+
+<nav>
+<a href="#sobre">Sobre</a>
+<a href="#problemas">Problemas</a>
+<a href="#redes">Redes</a>
+<a href="#vicios">Vícios</a>
+<a href="#dados">Dados</a>
+<a href="#ajuda">Ajuda</a>
+</nav>
+
+<section id="sobre">
+
+<div class="title">
+<h2>🧠 O que é Saúde Mental?</h2>
+
+<p>
+A saúde mental está relacionada ao equilíbrio emocional,
+psicológico e social.
+</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>💭 Emoções</h3>
+<p>
+Aprender a lidar com emoções é essencial para desenvolver autoestima,
+confiança e estabilidade emocional.
+</p>
+</div>
+
+<div class="card">
+<h3>🌎 Sociedade</h3>
+<p>
+A pressão social e a necessidade constante de aprovação podem afetar
+fortemente o psicológico.
+</p>
+</div>
+
+<div class="card">
+<h3>❤️ Bem-estar</h3>
+<p>
+Sono, alimentação, lazer e relações saudáveis ajudam no equilíbrio mental.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="problemas">
+
+<div class="title">
+<h2>⚠️ Problemas Mais Comuns</h2>
+
+<p>
+Os transtornos emocionais cresceram muito nos últimos anos.
+</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>😰 Ansiedade</h3>
+<p>
+Preocupação excessiva, pensamentos acelerados e sensação constante de medo.
+</p>
+</div>
+
+<div class="card">
+<h3>😔 Depressão</h3>
+<p>
+Tristeza profunda, falta de motivação e perda de interesse pela vida.
+</p>
+</div>
+
+<div class="card">
+<h3>🔥 Burnout</h3>
+<p>
+Esgotamento físico e mental causado por excesso de pressão e cobrança.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="redes">
+
+<div class="title">
+<h2>📱 Redes Sociais</h2>
+
+<p>
+As redes sociais mudaram completamente a forma como as pessoas vivem e se relacionam.
+</p>
+</div>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<div class="timeline-box">
+<h3>Comparação</h3>
+<p>
+Muitas pessoas comparam suas vidas com padrões irreais da internet.
+</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-box">
+<h3>Cyberbullying</h3>
+<p>
+Ataques virtuais afetam autoestima e aumentam problemas emocionais.
+</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-box">
+<h3>Dependência</h3>
+<p>
+Curtidas e notificações ativam sensação de recompensa no cérebro.
+</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-box">
+<h3>Isolamento</h3>
+<p>
+O excesso de conexão virtual pode diminuir relações reais.
+</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section id="vicios">
+
+<div class="title">
+<h2>🎮 Vícios Modernos</h2>
+
+<p>
+Os vícios digitais estão cada vez mais presentes no cotidiano.
+</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>📲 Celular</h3>
+<p>
+O uso excessivo do celular pode causar distração, ansiedade e problemas de sono.
+</p>
+</div>
+
+<div class="card">
+<h3>🎮 Jogos</h3>
+<p>
+O excesso de jogos pode afetar estudos, rotina e saúde emocional.
+</p>
+</div>
+
+<div class="card">
+<h3>🌙 Madrugadas Online</h3>
+<p>
+Dormir pouco reduz concentração, memória e equilíbrio emocional.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="dados">
+
+<div class="title">
+<h2>📊 Impacto na Sociedade</h2>
+
+<p>
+Dados mostram o crescimento dos problemas emocionais.
+</p>
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<h1>80%</h1>
+<p>dos jovens usam redes sociais diariamente.</p>
+</div>
+
+<div class="stat">
+<h1>70%</h1>
+<p>relatam sintomas de ansiedade.</p>
+</div>
+
+<div class="stat">
+<h1>+60%</h1>
+<p>passam mais de 5 horas por dia online.</p>
+</div>
+
+</div>
+
+<div class="quote">
+“Cuidar da mente é tão importante quanto cuidar do corpo.”
+</div>
+
+</section>
+
+<section id="ajuda">
+
+<div class="title">
+<h2>🤝 Como Procurar Ajuda?</h2>
+
+<p>
+Buscar ajuda é um ato de coragem e autocuidado.
+</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>👨‍⚕️ Psicólogos</h3>
+<p>
+Profissionais especializados ajudam no equilíbrio emocional.
+</p>
+</div>
+
+<div class="card">
+<h3>🏥 CAPS</h3>
+<p>
+Centros de Atenção Psicossocial oferecem apoio gratuito.
+</p>
+</div>
+
+<div class="card">
+<h3>👨‍👩‍👧 Apoio Familiar</h3>
+<p>
+Conversar com pessoas confiáveis faz grande diferença.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>
+🌿 MindCare • Projeto Escolar de Saúde Mental • 2026
+</p>
+
+</footer>
+
+</body>
+</html>
